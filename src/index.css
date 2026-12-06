@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+@theme {
+  --color-cp-bg: #050505;
+  --color-cp-panel: #121212;
+  --color-cp-cyan: #00f3ff;
+  --color-cp-yellow: #fcee0a;
+  --color-cp-magenta: #ff0066;
+  --font-cyber: 'Orbitron', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+:root {
+  --cp-bg: #050505;
+  --cp-panel: #121212;
+  --cp-cyan: #00f3ff;
+  --cp-yellow: #fcee0a;
+  --cp-magenta: #ff0066;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cp-bg);
+  font-family: 'Share Tech Mono', monospace;
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.chamfer-btn {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.chamfer-input {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.neon-glow-cyan {
+  box-shadow: 0 0 5px var(--cp-cyan), 0 0 10px var(--cp-cyan), 0 0 20px rgba(0, 243, 255, 0.3);
+}
+
+.neon-glow-yellow {
+  box-shadow: 0 0 5px var(--cp-yellow), 0 0 10px var(--cp-yellow), 0 0 20px rgba(252, 238, 10, 0.3);
+}
+
+.neon-glow-magenta {
+  box-shadow: 0 0 5px var(--cp-magenta), 0 0 10px var(--cp-magenta), 0 0 20px rgba(255, 0, 102, 0.3);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 5px var(--cp-cyan), 0 0 10px var(--cp-cyan), 0 0 20px rgba(0, 243, 255, 0.5);
+}
+
+.text-glow-magenta {
+  text-shadow: 0 0 5px var(--cp-magenta), 0 0 10px var(--cp-magenta), 0 0 20px rgba(255, 0, 102, 0.5);
+}
+
+@keyframes glitch {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: translate(-2px, 2px);
+  }
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: translate(2px, -2px);
+  }
+  40% {
+    clip-path: inset(43% 0 1% 0);
+    transform: translate(-2px, 2px);
+  }
+  60% {
+    clip-path: inset(25% 0 58% 0);
+    transform: translate(2px, -2px);
+  }
+  80% {
+    clip-path: inset(54% 0 7% 0);
+    transform: translate(-2px, 2px);
+  }
+  100% {
+    clip-path: inset(58% 0 43% 0);
+    transform: translate(2px, -2px);
+  }
+}
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--cp-bg);
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -1px 0 var(--cp-magenta);
+  animation: glitch 2s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -1px 0 var(--cp-cyan);
+  animation: glitch 2s infinite linear alternate-reverse;
+}
+
+.glitch-text:hover::before {
+  animation: glitch 0.3s infinite linear alternate-reverse;
+}
+
+.glitch-text:hover::after {
+  animation: glitch 0.3s infinite linear alternate-reverse;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.scanlines::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.scanlines::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(0, 243, 255, 0.03);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-enter {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse-animation {
+  animation: pulse 2s infinite;
+}
+
+@keyframes borderPulse {
+  0%, 100% {
+    border-color: var(--cp-cyan);
+  }
+  50% {
+    border-color: rgba(0, 243, 255, 0.4);
+  }
+}
+
+.border-pulse {
+  animation: borderPulse 2s infinite;
+}
